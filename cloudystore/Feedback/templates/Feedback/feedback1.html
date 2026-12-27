@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings Page</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      display: flex;
+      height: 100vh;
+      background-color: #f1f1f1;
+    }
+
+     aside {
+      width: 200px;
+      padding: 20px;
+      background-color: #f1f1f1;
+      border-right: 1px solid #ddd;
+    }
+
+     section {
+      flex-grow: 1;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #3498db;
+    }
+
+    nav a {
+      display: block;
+      margin-bottom: 10px;
+      padding: 8px;
+      background-color: black;
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid #2980b9;
+      border-radius: 4px;
+    }
+
+    nav a:hover {
+      background-color: #2980b9;
+    }
+
+    h2 {
+      color: black;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+
+     button {
+      background-color: black;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+     
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    @media (max-width: 767.98px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+      }
+      aside {
+        width: 100%;
+        box-sizing: border-box;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        padding: 12px;
+      }
+      nav a {
+        display: inline-block;
+        margin: 4px;
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      section {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<aside>
+  <nav>
+    <center>
+        <b> <a href="/user/vi_usr/">Back</a></b>
+{#    <a href="/user/settings/">Edit Profile</a>#}
+    <a href="/Feedback/feedback/">Feedback</a>
+    <a href="/Complaint/complaint/">Complaint</a>
+    <a href="/Complaint/c_rply/">Complaint Reply</a></b>
+        <b>  <a href="/Recycle_bin/recycle/">Recycle Bin</a></b>
+  </center>
+  </nav>
+</aside>
+
+<section>
+
+  <div id="feedback">
+    <form method="post">
+    <h2><b>Feedback</b></h2>
+        {% csrf_token %}
+      <label for="feedbackText"><b>Your Feedback:</b></label>
+      <textarea id="feedbackText" name="feedback" rows="4" placeholder="Enter your feedback"></textarea>
+
+      <button type="submit"><b>Submit</b></button>
+    </form>
+  </div>
+
+  
+</section>
+
+</body>
+</html>

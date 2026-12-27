@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Reply</title>
+	<link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+	<div class="container py-4">
+		<div class="row justify-content-center">
+			<div class="col-12 col-md-8 col-lg-6">
+				<h2 class="text-center mb-4">Reply</h2>
+				<form method="post">
+					{% csrf_token %}
+					<div class="form-group">
+						<label>Reply</label>
+						<input type="text" name="Reply" required="" class="form-control">
+					</div>
+					<button type="submit" class="btn btn-success btn-block">Submit</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

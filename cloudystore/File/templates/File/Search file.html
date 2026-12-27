@@ -1,0 +1,46 @@
+{% extends 'File/filemain.html' %}
+{% block base %}
+<style>
+    #customers {
+        font-family: Arial, Helvetica, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+    }
+    #customers td, #customers th {
+        border: 1px solid #ddd;
+        padding: 8px;
+    }
+    #customers tr:nth-child(even) { background-color: #f2f2f2; }
+    #customers tr:hover { background-color: #ddd; }
+    #customers th {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        text-align: left;
+        background-color: #04AA6D;
+        color: white;
+    }
+</style>
+<form method="post" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+    {% csrf_token %}
+    <input type="text" style="flex: 1; min-width: 180px; margin-bottom: 0;" name="lop" placeholder="Search files...">
+    <button value="submit" class="btn btn-primary">Search</button>
+</form>
+<div class="table-responsive-wrap">
+    <table border="2" id="customers">
+        <tr>
+            <th>File Name</th>
+            <th>Type</th>
+            <th>User_name</th>
+            <th>View</th>
+        </tr>
+        {% for i in a %}
+        <tr>
+            <td>{{ i.file_name }}</td>
+            <td>{{ i.type }}</td>
+            <td>{{ i.user.name }}</td>
+            <td><button class="home-button"><a href="/media/{{ i.file_name }}" style="color: white"><b>View</b></a></button></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

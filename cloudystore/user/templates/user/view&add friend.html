@@ -1,0 +1,63 @@
+{% extends 'user/profile2.html' %}
+{% block base2 %}
+<style>
+    #customers {
+        font-family: Arial, Helvetica, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+    }
+    #customers td, #customers th {
+        border: 1.5px solid #ddd;
+        padding: 8px;
+    }
+    #customers tr:nth-child(even) { background-color: #f2f2f2; }
+    #customers tr:hover { background-color: #ddd; }
+    #customers th {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        text-align: center;
+        background-color: black;
+        color: white;
+    }
+    .view {
+        background: black;
+        color: #fff;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 25px;
+        cursor: pointer;
+        display: inline-block;
+        white-space: nowrap;
+    }
+    .view:hover {
+        opacity: 0.8;
+    }
+</style>
+<div class="table-responsive-wrap">
+    <table border="2" class="table table-bordered" id="customers">
+        <tr>
+            <th>Profile</th>
+            <th></th>
+        </tr>
+        {% for i in af %}
+        <tr>
+            <td><a href="/media/{{ i.user.photo }}"><img src="/media/{{ i.user.photo }}" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover;"></a> &nbsp; <b>{{ i.user.name }}</b></td>
+            <td align="center">
+                {% if i.state == 'none' %}
+                    <a href="/request/req/{{ i.user.user_id }}" class="view">Add Friend</a>
+                {% elif i.state == 'sent' %}
+                    <span class="view" style="background: #6c757d; cursor: default;">Request Sent</span>
+                {% elif i.state == 'received' %}
+                    <a href="/request/accept/{{ i.req_id }}?next=add_frnd" class="view">Accept</a>
+                    <a href="/request/reject/{{ i.req_id }}?next=add_frnd" class="view" style="background: #555; margin-left: 6px;">Reject</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2" align="center">No users available to add.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

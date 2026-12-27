@@ -1,0 +1,31 @@
+{% extends 'temp/user_home.html' %}
+{% block base %}
+<div class="container py-4">
+	<div class="table-responsive">
+		<table border="2" class="table table-bordered">
+			<tr>
+				<th>Friend Name</th>
+				<th>Age</th>
+				<th>Gender</th>
+				<th>Email</th>
+				<th>Address</th>
+				<th>Status</th>
+				<th></th>
+				<th></th>
+			</tr>
+			{% for i in vaf %}
+			<tr>
+				<td>{{ i.friend_name }}</td>
+				<td>{{ i.age }}</td>
+				<td>{{ i.gender }}</td>
+				<td>{{ i.email }}</td>
+				<td>{{ i.address }}</td>
+				<td>{{ i.status }}</td>
+				<td><a href="/Friends/accepted/{{ i.friend_id }}" class="btn btn-success">accepted</a></td>
+				<td><a href="/Friends/rejected/{{ i.friend_id }}" class="btn btn-primary">rejected</a></td>
+			</tr>
+			{% endfor %}
+		</table>
+	</div>
+</div>
+{% endblock %}

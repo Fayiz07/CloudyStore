@@ -1,0 +1,57 @@
+{% extends 'temp/user_home.html' %}
+{% block base %}
+<div class="container py-4">
+	<div class="row justify-content-center">
+		<div class="col-12 col-md-8 col-lg-6">
+			<h2 class="text-center mb-4">User</h2>
+			<form method="post" enctype="multipart/form-data">
+				{% csrf_token %}
+				<div class="form-group">
+					<label>Photo</label>
+					<input type="file" name="img" required="" class="form-control">
+				</div>
+				<div class="form-group">
+					<label>Name</label>
+					<input type="text" name="nm" value="{{ v.name }}" required="" class="form-control">
+				</div>
+				<div class="form-group">
+					<label>Age</label>
+					<input type="text" name="age" value="{{ v.age }}" required="" class="form-control">
+				</div>
+				<div class="form-group">
+					<label>E-mail</label>
+					<input type="email" name="email" value="{{ v.email }}" class="form-control">
+				</div>
+				<div class="form-group">
+					<label>Address</label>
+					<input type="text" name="Address" value="{{ v.address }}" required="" class="form-control">
+				</div>
+				<div class="form-group">
+					<label>Phone Number</label>
+					<input type="text" name="num" value="{{ v.phone_no }}" pattern="[0-9]{10}" class="form-control">
+				</div>
+				<div class="form-group">
+					<label>Password</label>
+					<input type="text" name="pass" value="{{ v.password }}" required="" class="form-control">
+				</div>
+				<div class="form-group">
+					<label class="d-block">Gender</label>
+					<div class="form-check form-check-inline">
+						<input class="form-check-input" type="radio" name="gen" value="Male" id="gMale" checked>
+						<label class="form-check-label" for="gMale">Male</label>
+					</div>
+					<div class="form-check form-check-inline">
+						<input class="form-check-input" type="radio" name="gen" value="Female" id="gFemale">
+						<label class="form-check-label" for="gFemale">Female</label>
+					</div>
+					<div class="form-check form-check-inline">
+						<input class="form-check-input" type="radio" name="gen" value="Other" id="gOther">
+						<label class="form-check-label" for="gOther">Other</label>
+					</div>
+				</div>
+				<button type="submit" class="btn btn-success btn-block">Submit</button>
+			</form>
+		</div>
+	</div>
+</div>
+{% endblock %}

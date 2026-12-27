@@ -1,0 +1,207 @@
+{#{% extends 'user/settings.html' %}#}
+{#{% block base %}#}
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#	<title></title>#}
+{#</head>#}
+{#<body>#}
+{#	<center>#}
+{#		<h1>Recycle bin</h1>#}
+{#		<table border="1">#}
+{#            <tr>#}
+{#                <td>Bin</td>#}
+{#                <td>Date</td>#}
+{#                <td>Time</td>#}
+{#            </tr>#}
+{#            {% for i in x %}#}
+{#            <tr>#}
+{#                <td>{{ i.bin_name }}</td>#}
+{#                <td>{{ i.date }}</td>#}
+{#                <td>{{ i.time }}</td>#}
+{#            </tr>#}
+{#            {% endfor %}#}
+{#        </table>#}
+{#	</center>#}
+{##}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings Page</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      display: flex;
+      height: 100vh;
+      background-color: #f1f1f1;
+    }
+
+     aside {
+      width: 200px;
+      padding: 20px;
+      background-color: #f1f1f1;
+      border-right: 1px solid #ddd;
+    }
+
+     section {
+      flex-grow: 1;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #3498db;
+    }
+
+    nav a {
+      display: block;
+      margin-bottom: 10px;
+      padding: 8px;
+      background-color: black;
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid #2980b9;
+      border-radius: 4px;
+    }
+
+    nav a:hover {
+      background-color: #2980b9;
+    }
+
+    h2 {
+      color: black;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+
+     button {
+      background-color: black;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .table-responsive-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 767.98px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+      }
+      aside {
+        width: 100%;
+        box-sizing: border-box;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        padding: 12px;
+      }
+      nav a {
+        display: inline-block;
+        margin: 4px;
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      section {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+      }
+      #customers {
+        width: 100% !important;
+      }
+    }
+  </style>
+
+
+</head>
+<body>
+
+<aside>
+  <nav>
+    <center>
+        <b> <a href="/user/vi_usr/">Back</a></b>
+{#    <a href="/user/settings/">Edit Profile</a>#}
+    <a href="/Feedback/feedback/">Feedback</a>
+    <a href="/Complaint/complaint/">Complaint</a>
+    <a href="/Complaint/view_rly/">Complaint Reply</a></b>
+        <b>  <a href="/Recycle_bin/recycle/">Recycle Bin</a></b>
+  </center>
+  </nav>
+</aside>
+
+
+<section>
+
+  <div id="reply">
+  <div class="table-responsive-wrap">
+  <table border="1" id="customers">
+            <tr>
+                <th>Bin</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th></th>
+            </tr>
+            {% for i in x %}
+            <tr>
+                <td>{{ i.bin_name }}</td>
+                <td>{{ i.date }}</td>
+                <td>{{ i.time }}</td>
+            <td><a href="/Recycle_bin/dlt/{{ i.bin_id }}">Delete</a>
+            <a href="/Recycle_bin/re/{{ i.bin_id }}">Restore</a> </td>
+            </tr>
+            {% endfor %}
+        </table>
+  </div>
+{#    <h2><b>Complaint Reply</b></h2>#}
+{#    <p><b>Complaint ID: #12345</b></p>#}
+{#     <form method="post">#}
+{#        {% csrf_token %}#}
+{#      <label for="replyText">Your Reply:</label>#}
+{#      <textarea id="replyText" name="reply" rows="4" placeholder="Enter your reply"></textarea>#}
+{##}
+{#      <button type="submit"><b>Submit</b></button>#}
+{#    </form>#}
+      {% block base %}
+      {% endblock %}
+  </div>
+    </form>
+  </div>
+
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends 'temp/admin_home.html' %}
+{% block base %}
+<style>
+    #customers {
+        font-family: Arial, Helvetica, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+    }
+    #customers td, #customers th {
+        border: 1px solid #ddd;
+        padding: 8px;
+    }
+    #customers tr:nth-child(even) { background-color: #f2f2f2; }
+    #customers tr:hover { background-color: #ddd; }
+    #customers th {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        text-align: left;
+        background-color: #04AA6D;
+        color: white;
+    }
+</style>
+<div class="container py-4">
+    <div class="table-responsive">
+        <table border="1" id="customers" class="table">
+            <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Gender</th>
+                <th>Status</th>
+            </tr>
+            {% for i in mu %}
+            <tr>
+                <td><img src="/media/{{ i.photo }}" class="img-fluid" style="width: 70px; height: 70px; object-fit: cover;"></td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.age }}</td>
+                <td>{{ i.email }}</td>
+                <td>{{ i.phone_no }}</td>
+                <td>{{ i.gender }}</td>
+                <td>{{ i.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

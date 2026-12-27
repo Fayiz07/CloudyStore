@@ -1,0 +1,23 @@
+{% extends 'temp/user_home.html' %}
+{% block base %}
+<div class="container py-4">
+	<div class="table-responsive">
+		<table border="2" class="table table-bordered">
+			<tr>
+				<th>File Name</th>
+				<th>Type</th>
+				<th>User_name</th>
+				<th>Status</th>
+			</tr>
+			{% for i in fs %}
+			<tr>
+				<td>{{ i.file_name }}</td>
+				<td>{{ i.type }}</td>
+				<td>{{ i.user.name }}</td>
+				<td>{{ i.status }}</td>
+			</tr>
+			{% endfor %}
+		</table>
+	</div>
+</div>
+{% endblock %}

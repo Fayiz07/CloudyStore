@@ -1,0 +1,25 @@
+{% extends 'user/profile.html' %}
+{% block base2 %}
+<div class="table-responsive-wrap">
+  <table border="2" id="customers" style="width: 100%;">
+    <thead>
+    <tr>
+    <th>No</th>
+    <th>Filename</th>
+    <th>Type</th>
+    <th>View</th>
+  </tr>
+  </thead>
+  <tbody align="center">
+  {% for i in b %}
+  <tr>
+    <td>{{ i.file_id }}</td>
+    <td>{{ i.file_name }}</td>
+    <td>{{ i.type }}</td>
+    <td><button class="home-button"><a href="/media/{{ i.file_name }}" style="color: white"><b>View</b></a></button></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+  </table>
+</div>
+{% endblock %}

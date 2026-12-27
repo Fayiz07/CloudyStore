@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Settings</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      display: flex;
+      height: 100vh;
+      background-color: #f1f1f1;
+    }
+
+     aside {
+      width: 200px;
+      padding: 20px;
+      background-color: #f1f1f1;
+      border-right: 1px solid #ddd;
+    }
+
+     section {
+      flex-grow: 1;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #3498db;
+    }
+
+    nav a {
+      display: block;
+      margin-bottom: 10px;
+      padding: 8px;
+      background-color: black;
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid #2980b9;
+      border-radius: 4px;
+    }
+
+    nav a:hover {
+      background-color: #2980b9;
+    }
+    }
+
+    h1 {
+      color: #2c3e50;
+    }
+
+    .profile-container {
+      display: block;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-pic {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-right: 20px;
+
+    }
+
+    .profile-details {
+      flex-grow: 1;
+
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      background-color: black;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .table-responsive-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 767.98px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+      }
+      aside {
+        width: 100%;
+        box-sizing: border-box;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        padding: 12px;
+      }
+      nav a {
+        display: inline-block;
+        margin: 4px;
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      section {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<aside>
+  <nav>
+    <center><b>
+            <a href="/File/file_main/">File</a>
+
+    <a href="/File/personal_fle/">Personal File</a>
+            <a href="/File/public_file/">Public File</a>
+
+    <a href="/File/upload/">File Shareing</a>
+        <a href="/temp/user_home/">Home</a>
+	</b>
+  </center>
+  </nav>
+</aside>
+
+<section>
+
+  <div id="profile">
+    <h2>Files</h2>
+  <form method="post">
+  {% csrf_token %}
+
+      {% block base %}
+
+      {% endblock %}
+        
+       
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</body>
+</html>

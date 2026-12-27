@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive Profile Page</title>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    />
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <style>/*
+ ⚡MAKE SURE TO SUBSCRIBE PROGRAMMER CLOUD⚡
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+a {
+  text-decoration: none;
+}
+
+/*.header__wrapper header {
+  width: 100%;
+  background: url("../img/bg.jpeg") no-repeat 50% 20% / cover;
+  min-height: calc(0px + 11vw);
+}*/
+
+.header__wrapper .cols__container .left__col {
+  padding: 25px 20px;
+  text-align: center;
+  max-width: 350px;
+  position: relative;
+  margin: 0 auto;
+}
+
+.header__wrapper .cols__container .left__col .img__container {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translatex(-50%);
+}
+.header__wrapper .cols__container .left__col .img__container img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  box-shadow: 1px 3px 12px rgba(0, 0, 0, 0.18);
+}
+{#.header__wrapper .cols__container .left__col .img__container span {#}
+{#  position: absolute;#}
+{#  background: #2afa6a;#}
+{#  width: 16px;#}
+{#  height: 16px;#}
+{#  border-radius: 50%;#}
+{#  bottom: 3px;#}
+{#  right: 11px;#}
+{#  border: 2px solid #fff;#}
+}
+.header__wrapper .cols__container .left__col h2 {
+  margin-top: 200px;
+  font-weight: 600;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+.header__wrapper .cols__container .left__col p {
+  font-size: 0.9rem;
+  color: black;
+  margin: 0;
+}
+.header__wrapper .cols__container .left__col .about {
+  justify-content: space-between;
+  position: relative;
+  margin: 50px 0;
+}
+.header__wrapper .cols__container .left__col .about li {
+  display: flex;
+  flex-direction: column;
+  color: #818181;
+  font-size: 0.9rem;
+}
+.header__wrapper .cols__container .left__col .about li span {
+  color: #1d1d1d;
+  font-weight: 600;
+}
+.header__wrapper .cols__container .left__col .about:after {
+  position: absolute;
+  content: "";
+  bottom: -16px;
+  display: block;
+  background: #cccccc;
+  height: 1px;
+  width: 100%;
+}
+.header__wrapper .cols__container .content p {
+  font-size: 1rem;
+  color: #1d1d1d;
+  line-height: 1.8em;
+}
+.header__wrapper .cols__container .content ul {
+  gap: 30px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 25px;
+}
+.header__wrapper .cols__container .content ul li {
+  display: flex;
+}
+.header__wrapper .cols__container .content ul i {
+  font-size: 1.3rem;
+}
+.header__wrapper .cols__container .right__col nav {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  justify-content: space-between;
+  flex-direction: column;
+}
+.header__wrapper .cols__container .right__col nav ul {
+  display: flex;
+  gap: 20px;
+  flex-direction: row;
+}
+.header__wrapper .cols__container .right__col nav ul li a {
+  text-transform: uppercase;
+  color: #818181;
+}
+.header__wrapper .cols__container .right__col nav ul li:nth-child(1) a {
+  color: #1d1d1d;
+  font-weight: 600;
+}
+
+/*Home button*/
+
+.home-button{
+  background: black;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+.home-button:hover {
+  opacity: 0.8;
+}
+.header__wrapper .cols__container .right__col .photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 20px;
+}
+.header__wrapper .cols__container .right__col .photos img {
+  max-width: 100%;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Responsiveness */
+
+@media (min-width: 868px) {
+  .header__wrapper .cols__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%;
+    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 50px;
+  }
+  .header__wrapper .cols__container .left__col {
+    padding: 25px 0px;
+  }
+  .header__wrapper .cols__container .right__col nav ul {
+    flex-direction: row;
+    gap: 30px;
+  }
+  .header__wrapper .cols__container .right__col .photos {
+    height: 365px;
+    overflow: auto;
+    padding: 0 0 30px;
+  }
+}
+
+@media (min-width: 1017px) {
+  .header__wrapper .cols__container .left__col {
+    margin: 0;
+    margin-right: auto;
+  }
+  .header__wrapper .cols__container .right__col nav {
+    flex-direction: row;
+  }
+  .header__wrapper .cols__container .right__col nav button {
+    margin-top: 0;
+  }
+}
+
+/*settings button*/
+
+  .settings-button {
+      background-color: white; /* Set your desired background color */
+      border: none;
+      border-radius: 50%; /* Make it circular by setting border-radius to 50% */
+      padding: 10px;
+      cursor: pointer;
+      overflow: hidden; /* Ensure the circular shape is maintained */
+    }
+
+    .settings-icon {
+      width: 30px; /* Set your desired width */
+      height: 30px; /* Set your desired height */
+      display: block; /* Ensure the image is treated as a block element */
+      margin: auto; /* Center the image within the button */
+    }
+
+
+ body {
+      margin: 0; /* Remove default margin to ensure the border covers the entire viewport */
+      border: 3px solid black; /* Set the border color and thickness as needed */
+      box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    }
+
+
+
+
+/*    table*/
+
+
+
+ #customers {
+            font-family: Arial, Helvetice, sans-serif;
+            border-collapse: collapse;
+            width: 95%;
+
+
+
+
+        }
+
+
+
+        }
+
+        #customers td, #customers th{
+         border: 1.5px solid #ddd;
+            padding: 8px;
+
+
+        }
+
+        #customers tr:nth-child(even){background-color: #f2f2f2;}
+
+        #customers tr:hover {background-color: #ddd;}
+
+        #customers th {
+            padding-top: 12px;
+            padding-bottom: 12px;
+            text-align: center;
+            background-color: black;
+            color: white;
+        }
+
+/*        Friends button*/
+
+.logo-button {
+      background-color: white; /* Set your desired background color */
+      border: none;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .logo {
+      width: 30px; /* Set your desired logo width */
+      height: 30px; /* Set your desired logo height */
+      display: block; /* Ensure the image is treated as a block element */
+      margin: auto; /* Center the image within the button */
+    }
+
+    .button-name {
+      margin-top: 5px; /* Adjust the spacing between the logo and the name */
+      color: black; /* Set the text color */
+      font-size: 18px;
+
+    }
+
+
+
+
+    .logo-request {
+      background-color: white; /* Set your desired background color */
+      border: none;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .logo {
+      width: 30px; /* Set your desired logo width */
+      height: 30px; /* Set your desired logo height */
+      display: block; /* Ensure the image is treated as a block element */
+      margin: auto; /* Center the image within the button */
+    }
+
+    .button-name {
+      margin-top: 5px; /* Adjust the spacing between the logo and the name */
+      color: black; /* Set the text color */
+      font-size: 18px;
+
+    }
+
+
+
+
+    .logo-friends {
+      background-color: white; /* Set your desired background color */
+      border: none;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .logo {
+      width: 30px; /* Set your desired logo width */
+      height: 30px; /* Set your desired logo height */
+      display: block; /* Ensure the image is treated as a block element */
+      margin: auto; /* Center the image within the button */
+    }
+
+    .button-name {
+      margin-top: 5px; /* Adjust the spacing between the logo and the name */
+      color: black; /* Set the text color */
+      font-size: 18px;
+
+
+    }
+
+
+    .logo-edit {
+      background-color: white; /* Set your desired background color */
+      border: none;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .logo {
+      width: 20px; /* Set your desired logo width */
+      height: 20px; /* Set your desired logo height */
+      display: block; /* Ensure the image is treated as a block element */
+      margin: auto; /* Center the image within the button */
+    }
+
+    .button-name {
+      margin-top: 5px; /* Adjust the spacing between the logo and the name */
+      color: black; /* Set the text color */
+      font-size: 18px;
+
+    }
+
+
+
+.view{
+  background: black;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+.view:hover {
+  opacity: 0.8;
+
+
+
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.table-responsive-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 867.98px) {
+  .header__wrapper .cols__container {
+    padding: 0 15px;
+    box-sizing: border-box;
+  }
+  .header__wrapper .cols__container .right__col nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+}
+</style>
+
+
+
+  </head>
+  <body>
+    <center>
+    <div class="header__wrapper">
+      <header></header>
+      <div class="cols__container">
+
+        <div class="left__col">
+          <div class="img__container">
+{#            <img src="/static/{{ vv.photo }}">#}
+            <span></span>
+          </div>
+{#          <h2>{{ vv.name }}</h2>#}
+{#          <p><b>{{ vv.phone_no }}</b></p>#}
+{#          <p><b>{{ vv.email }}</b></p>#}
+
+          <ul class="about">
+{#            <li><span>4,073</span>Friends</li>#}
+{#            <li><span>200,543</span>Files</li>#}
+          </ul>
+          <div>
+          </div>
+        </div>
+        <div class="right__col">
+          <nav>
+            <ul>
+
+              <li><button class="logo-button">
+              <img src="/static/img/file.png" alt="Logo" class="logo">
+                  <div class="button-name"><a href="/user/vi_usr/"> <b>File</b></a></div>
+              </button></li>
+              <li><button class="logo-button">
+              <img src="/static/img/requests.png" alt="Logo" class="logo">
+                  <div class="button-name"><a href="/request/manage_request/"><b>Request</b></a></div>
+              </button></li>
+              <li><button class="logo-button">
+              <img src="/static/img/friends.png" alt="Logo" class="logo">
+                  <div class="button-name"><a href="/user/add_frnd/"><b>Add Friends</b></a></div>
+              </button></li>
+              <li><button class="logo-button">
+              <a href="settings.html">
+              <img src="/static/img/friend.png" alt="Logo" class="logo">
+                  <div class="button-name"><a href="/request/accepted_request/"><b>Friends</b></a>
+                </div>
+              </button></li>
+            </ul>
+              <button class="home-button"><a href="/temp/user_home/" style="color: white"><b>Home</b></a></button>
+{#            <button class="settings-button">#}
+{#                {% for i in mu %}#}
+{#              <a href="/user/settings/{{ i.user_id }}">#}
+{#                  {% endfor %}#}
+{#            <img src="/static/img/setting.png" alt="Settings" class="settings-icon"style>#}
+{#            </a>#}
+{#            </button>#}
+          </nav>
+
+
+
+ {% block base2 %}
+            {% endblock %}
+
+          <!-- file -->
+{#<div>#}
+{#  <table border="2" id="customers">#}
+{#    <thead>#}
+{#    <tr>#}
+{#    <th >No</th>#}
+{#    <th>Filename</th>#}
+{#    <th>Type</th>#}
+{#    <th>View</th>#}
+{#  </tr>#}
+{#  </thead>#}
+{#  <tbody align="center">#}
+{#  {% for i in b %}#}
+{#  <tr>#}
+{#    <td>{{ i.file_id }}</td>#}
+{#    <td>{{ i.file_name }}</td>#}
+{#    <td>{{ i.type }}</td>#}
+{#  <td><button class="view"><a href="/static/{{ i.file_name }}"></a> <b>View</b></button></td>#}
+{#   <td><a href="/static/{{ i.file_name }}" class="btn btn-primary">view</a> </td>#}
+{#   <td style><button class="home-button"><a href="/static/{{ i.file_name }}" style="color: white"><b>View</b></a></button></td>#}
+{#  </tr>#}
+{#  {% endfor %}#}
+
+{#  <tr >#}
+{#    <td>2</td>#}
+{#    <td>qwe</td>#}
+{#    <td>Persanal</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>3</td>#}
+{#    <td>dsa</td>#}
+{#    <td>Public</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>4</td>#}
+{#    <td>okj</td>#}
+{#    <td>Public</td>#}
+{#   <td><button class="view"><b>View</b></button></td>#}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>5</td>#}
+{#    <td>dsa</td>#}
+{#    <td>Persanal</td>#}
+{#   <td><button class="view"><b>View</b></button></td>#}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>6</td>#}
+{#    <td>uyt</td>#}
+{#    <td>Public</td>#}
+{#   <td><button class="view"><b>View</b></button></td>#}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>7</td>#}
+{#    <td>hgf</td>#}
+{#    <td>Persanal</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>8</td>#}
+{#    <td>hgf</td>#}
+{#    <td>Persanal</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>9</td>#}
+{#    <td>hgf</td>#}
+{#    <td>Persanal</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>10</td>#}
+{#    <td>hgf</td>#}
+{#    <td>Persanal</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>11</td>#}
+{#    <td>hgf</td>#}
+{#    <td>Persanal</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{##}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>11</td>#}
+{#    <td>hgf</td>#}
+{#    <td>Persanal</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{#    #}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>11</td>#}
+{#    <td>hgf</td>#}
+{#    <td>Persanal</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{#    #}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>11</td>#}
+{#    <td>hgf</td>#}
+{#    <td>Persanal</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{#    #}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>11</td>#}
+{#    <td>hgf</td>#}
+{#    <td>Persanal</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{#    #}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>11</td>#}
+{#    <td>hgf</td>#}
+{#    <td>Persanal</td>#}
+{#    <td><button class="view"><b>View</b></button></td>#}
+{#    #}
+{#  </tr>#}
+</div>
+</div>
+</tbody>
+</table>
+</center>
+
+</body>
+</html>
